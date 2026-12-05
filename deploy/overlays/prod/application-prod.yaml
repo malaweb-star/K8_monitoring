@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: telemetry-monitor-prod
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: telemetry-monitor
+  source:
+    repoURL: https://github.com/OWNER/REPO.git   # replace
+    targetRevision: main
+    path: deploy/overlays/prod
+  destination:
+    server: https://prod-cluster.example.com     # replace with the prod cluster URL
+    namespace: telemetry-monitor
+  syncPolicy:
+    # Auto-sync is on because merging the promotion PR is already the approval.
+    # Remove "automated" if you want a manual Sync click in Argo CD instead.
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
