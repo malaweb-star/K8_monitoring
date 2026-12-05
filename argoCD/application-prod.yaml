@@ -8,7 +8,7 @@ metadata:
 spec:
   project: telemetry-monitor
   source:
-    repoURL: https://github.com/OWNER/REPO.git   # replace
+    repoURL: https://github.com/malaweb-star/K8_monitoring.git   # replace
     targetRevision: main
     path: deploy/overlays/prod
   destination:
