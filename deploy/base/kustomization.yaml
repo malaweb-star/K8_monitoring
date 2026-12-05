@@ -1,0 +1,15 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+images:
+  - name: ghcr.io/OWNER/REPO/k8s-telemetry-monitor
+    newTag: sha-0000000          # updated automatically by .github/workflows/release.yml
+patches:
+  - target:
+      kind: Deployment
+      name: telemetry-monitor
+    patch: |-
+      - op: replace
+        path: /spec/template/spec/containers/0/args
+        value: ["--interval", "60", "--for", "2", "--cluster-name", "dev-syd"]
